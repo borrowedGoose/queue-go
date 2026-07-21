@@ -66,3 +66,28 @@ func (q *Queue[T]) Peek() (T, error) {
 
 	return q.buffer[q.head], nil
 }
+
+func (q *Queue[T]) Empty() bool {
+	return q.size == 0
+}
+
+func (q *Queue[T]) Len() int {
+	return q.size
+}
+
+func (q *Queue[T]) Cap() int {
+	return cap(q.buffer)
+}
+
+func (q *Queue[T]) Clear() {
+	var zero T
+
+	for i := 0; i < q.size; i++ {
+		index := (q.head + i) % cap(q.buffer)
+		q.buffer[index] = zero
+	}
+
+	q.head = 0
+	q.tail = 0
+	q.size = 0
+}

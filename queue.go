@@ -42,3 +42,27 @@ func (q *Queue[T]) Enqueue(item T) {
 	q.tail = q.nextIndex(q.tail)
 	q.size++
 }
+
+func (q *Queue[T]) Dequeue() (T, error) {
+	if q.Empty() {
+		var zero T
+		return zero, ErrEmpty
+	}
+
+	item := q.buffer[q.head]
+	var zero T
+	q.buffer[q.head] = zero
+	q.head = q.nextIndex(q.head)
+	q.size--
+
+	return item, nil
+}
+
+func (q *Queue[T]) Peek() (T, error) {
+	if q.Empty() {
+		var zero T
+		return zero, ErrEmpty
+	}
+
+	return q.buffer[q.head], nil
+}

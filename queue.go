@@ -32,3 +32,13 @@ func NewWithCapacity[T any](cap int) *Queue[T] {
 		buffer: make([]T, cap),
 	}
 }
+
+func (q *Queue[T]) Enqueue(item T) {
+	if q.size == cap(q.buffer) {
+		q.grow()
+	}
+
+	q.buffer[q.tail] = item
+	q.tail = q.nextIndex(q.tail)
+	q.size++
+}

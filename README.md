@@ -23,7 +23,7 @@ Built using a circular buffer for constant-time queue operations, automatic grow
 ## Installation
 
 ```bash
-go get github.com/<username>/queue-go
+go get github.com/raoamogh/queue-go
 ```
 
 ---
